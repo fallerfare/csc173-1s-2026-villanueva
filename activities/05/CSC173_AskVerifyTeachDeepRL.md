@@ -4,9 +4,9 @@
 
 | | |
 |---|---|
-| **Base material** | The whole *Deep Reinforcement Learning* deck (29 slides, with its interactive demos): **[SLIDES](https://jjmmontemayor.github.io/csc173-1s-2026/lecture/CSC173-Deep-Reinforcement-Learning)** |
+| **Base material** | The whole *Deep Reinforcement Learning* deck (29 slides, with its interactive demos): **[Deep Reinforcement Learning deck](https://jjmmontemayor.github.io/csc173-1s-2026/lecture/CSC173-Deep-Reinforcement-Learning)** |
 | **AI tool** | Any chatbot you already use (ChatGPT, Gemini, Claude, Copilot, …). **Each partner uses their own chat.** |
-| **Mode** | Pairs, in class. 41 students → **19 pairs and one group of 3**. One set of answers per pair, in one partner’s repository. |
+| **Mode** | Pairs, in class. 41 students → **19 pairs and one group of 3**. **Each partner** commits the pair’s answers to **their own** repository, and both copies must match. |
 | **Submit on Moodle** | Repository URL and commit hash, **each partner submits** by the end of class |
 
 ## The idea
@@ -183,7 +183,7 @@ Close the chats. **Each partner answers on their own half of the sheet.** Don’
 
 ## What to put in your repository
 
-Pick **one** partner’s CSC173 repository and add this folder. Both partners submit the same URL and commit hash.
+**Each partner** adds this folder to **their own** CSC173 repository. The two copies of `answers.md` and `ai-log.md` must **match**: write them once together, then both partners commit the same files.
 
 ```text
 student-csc173-repository/
@@ -248,13 +248,14 @@ Partner 2: E1 … E2 … E3 … E4 …
 
 ## How to submit
 
-1. Commit and push `activities/05/` to the chosen repository.
-2. Copy the **commit hash** of that push. On GitHub, open the repository, click the commit count (the clock icon), and copy the full hash of the latest commit. From a terminal, run `git log -1 --format=%H`.
-3. On Moodle, **each partner** submits:
-   - the repository URL, and
-   - the commit hash.
+1. Finish `answers.md` and `ai-log.md` together. One partner shares the final files with the other (for example, by message or a shared drive), so both have **identical** copies.
+2. **Each partner** commits and pushes `activities/05/` to **their own** repository.
+3. Each partner copies the **commit hash** of their own push. On GitHub, open your repository, click the commit count (the clock icon), and copy the full hash of your latest commit. From a terminal, run `git log -1 --format=%H`.
+4. On Moodle, **each partner** submits:
+   - **your own** repository URL, and
+   - **your own** commit hash.
 
-Only the version at that commit is checked. Pushing again after the end of class does not change your submission.
+Only the version at each commit is checked. The two copies are compared: if they don’t match, both partners lose the points for the parts that differ. Pushing again after the end of class does not change your submission.
 
 ---
 
@@ -273,6 +274,6 @@ Pasted AI text with no verification marks loses the points for that station.
 
 ## Rules
 
-- One set of answers per pair, in one partner’s repository. Both names at the top of `answers.md`, marked Partner 1 and Partner 2 (and Partner 3 for the group of 3), with the AI tool each partner used.
+- Both partners commit the **same** `answers.md` and `ai-log.md` to their **own** repositories. Both names at the top of `answers.md`, marked Partner 1 and Partner 2 (and Partner 3 for the group of 3), with the AI tool each partner used.
 - The repository is public: no grades, passwords, API keys or other credentials, and no screenshots showing anyone’s personal information.
 - During a round, work on your own station only.
