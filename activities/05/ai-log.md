@@ -13,7 +13,7 @@ Verification marks: ✅ verified · ❌ wrong · ❓ couldn’t check.
 **Prompt:**
 
 ~~~text
-I am a computer science student. Here is a slide from my lecture: “[paste slide 7 text]”. Explain the Markov property with one example where it holds and one where it does not. Then explain the discount factor γ using one everyday analogy. Keep it under 200 words.
+I am a computer science student. Here is a slide from my lecture:
 
 ## Markov Decision Process (MDP)
 
@@ -36,6 +36,8 @@ The ultimate goal of an agent is to maximize the total future reward, the Return
 Where,
 
 - **Discount Factor (γ) ∈ [0,1]**. When close to 1, future rewards matter more making agent “far-sighted” focusing on long-term reward. When close to 0, focus is on immediate reward making agent “short-sighted”.
+
+Explain the Markov property with one example where it holds and one where it does not. Then explain the discount factor γ using one everyday analogy. Keep it under 200 words.
 ~~~
 
 **Approach summary:**
@@ -80,6 +82,30 @@ _Based on the formula shown in slide 7, the reward is calculated by multiplying 
 
 ### Entry 3
 
+**Station:** A (trophy routes)
+
+**Prompt:**
+
+~~~text
+Consider that there are two separate paths of different lengths that allows the agent to reach the trophy reward. Eventually, the agent was able to establish one path, which is the longer one. Naturally however, we would very much prefer the agent choose the shorter path. Will the agent eventually discover it as it is without any changes to the environment? What changes or conditions can we introduce to the whole system to make the agent choose the shorter path?
+~~~
+
+**Approach summary:**
+
+Distinguish discovering the shortcut through exploration from preferring it based on expected return.
+
+**Answer (1–2 lines):**
+
+Continued exploration can uncover the shorter path on the same grid, but discovery is not guaranteed. With comparable risks and rewards, discounting future rewards or adding a small per-step penalty favors reaching the trophy sooner.
+
+**Verification mark:** __✅__
+
+**Explanation (slide, calculation, or demo):**
+
+_As observed in the demonstration in slide 5, the agent reached the trophy in 16 steps in Episode 30 while the exploration rate was still ε = 0.06. This leaves room for the agent to try other moves, so if a shorter route is available, it can still be discovered on the same grid. The recorded run establishes the 16-step route. To verify why a shorter route would be preferred, I used the return formula in slide 7. If the same +10 trophy reward were reached on step 15 instead of step 16, with γ = 0.9 and zero rewards along the way, its contribution would be 10 × 0.9¹⁴ compared with 10 × 0.9¹⁵. The former is greater. A fixed penalty per step would likewise favor the shorter route, since it would incur one fewer penalty._
+
+### Entry 4
+
 **Station:** Bellman action values
 
 **Prompt:**
@@ -110,7 +136,7 @@ _In consideration of the current state values set at 0, each term is equal to th
 | ← Left | 0.9 × 0 (s₇) + 0.05 × 0 (s₅) + 0.05 × 10 (s₉) | 0.50 |
 | ↓ Down | 0.9 × (−1) (wall) + (0.1/3) × 0 (s₅) + (0.1/3) × 0 (s₇) + (0.1/3) × 10 (s₉) | ≈ −0.57 |
 
-### Entry 4
+### Entry 5
 
 **Station:** Value iteration with a cliff
 
@@ -133,6 +159,30 @@ Down used to lead toward the goal through s₆. Once s₆ becomes a cliff, Down 
 **Explanation (slide, calculation, or demo):**
 
 _Since a punishment has been introduced to s₆, which is the next Down tile of s₃, the agent would seek to avoid it as much as possible as minimizing punishment is one of its learning strategies. As has been observed in the demonstration in slide 16, moving Down from s₃ would have a 90% chance of moving as intended and being penalized whereas moving Left would only have a 10% chance of slipping down to s₆. This behavior has been further exemplified in the demonstration in slide 19 where the agent has given greater values to the path around s₆._
+
+### Entry 6
+
+**Station:** C (cliff at s₆)
+
+**Prompt:**
+
+~~~text
+If the best action from \(s_3\) is Left after \(s_6\) becomes a cliff, can the robot still fall into the cliff on that move? What is the probability?
+~~~
+
+**Approach summary:**
+
+List the neighboring squares of s₃ and apply the slip rule for the intended Left move.
+
+**Answer (1–2 lines):**
+
+Yes. Left goes to s₂ with probability 0.9. The remaining **10%** goes to s₆, the only other neighboring square, giving −10 and ending the episode.
+
+**Verification mark:** __✅__
+
+**Explanation (slide, calculation, or demo):**
+
+_As shown in slide 19 after enabling the cliff, the arrow on s₃ points Left. Since s₃ is situated in the top-right corner, the only neighboring squares within the grid are s₂ to its left and s₆ directly below it. Applying the slip rule from slide 16, the agent moves to s₂ as intended 90% of the time, whilst the remaining 10% goes entirely to s₆. Thus, the agent can still fall into the cliff on that move, which gives a reward of −10 and ends the episode._
 
 ## Partner 2
 
