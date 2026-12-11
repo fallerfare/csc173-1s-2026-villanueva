@@ -62,9 +62,14 @@ Each partner answers alone, then compare.
 
 **W1.** In supervised learning someone gives you the right answer. What does a reinforcement learning agent get instead?
 
-**W2.** An agent can get +2 now or +10 nine steps later. Guess the discount factor γ at which it stops waiting for the +10: γ ≈ ____
+_Reinforcement Learning Agents recieve a reward or punishment based on their predictions and then learn by maximizing the reward and minimizing the punishment_
+
+**W2.** An agent can get +2 now or +10 nine steps later. Guess the discount factor γ at which it stops waiting for the +10: γ ≈ 
+__0.8__
 
 **W3.** In a 3×3 grid where every move has a 10% chance to slip, would you rather walk next to a cliff or take a longer path through the middle? Why?
+
+_Assuming myself to be that of an agent in a reinforcement learning environment, I am to seek a path wherein I would minimize the risk of punishment (slipping) while maximizing the reward. Especially since the grid is merely 3x3, taking the "longer" route would not incur much delays._
 
 ---
 
@@ -73,8 +78,62 @@ Each partner answers alone, then compare.
 **Explore (no AI)**
 
 - **A1.** Slide 5: press *Keep learning* (speed *fast*). At which episode did the robot **first** reach the trophy? After how many episodes did it reach the trophy in **10 of the last 10**? How many steps does its final route take?
+
+_The robot first reached the trophy at the 10th episode. Then, with an optimal route now forming with the right decisions as rewarded, the exploration rate gradually decreased which allowed the robot to reach a stabilizing point at episode 18—eventually reaching **10 of the last 10** at episode 30. Considering this to be the final set route, this took a total of 16 steps._
+
 - **A2.** Slide 6: step through the whole loop until the episode ends. Copy the trajectory (S₀, A₀, R₁, S₁, …) and the total reward.
+
+Episode 1: fell into a dead end after 11 steps (return -14.6)
+Reached the trophy in 0 of the last 1 episodes · exploration ε = 0.47
+
+Episode 30: reached the trophy in 16 steps (return 8.5)
+Reached the trophy in 10 of the last 10 episodes · exploration ε = 0.06
+
+_For the sake of this question, I have considered Episode 30 for analysis. A picture for said picture has been attached to this answer. Moreover, the following coordinates as used in the table are given under the assumption that the entire grid will be mapped starting at (0,0) from the top-left corner of the grid, increasing x-wise to the right, and y-wise to the bottom._
+
+| Step | Current state | Action | Next state |
+|---:|---|---|---|
+| 1 | S₀ = (3, 1) | A₀ = Up | S₁ = (2, 1) |
+| 2 | S₁ = (2, 1) | A₁ = Up | S₂ = (1, 1) |
+| 3 | S₂ = (1, 1) | A₂ = Right | S₃ = (1, 2) |
+| 4 | S₃ = (1, 2) | A₃ = Right | S₄ = (1, 3) |
+| 5 | S₄ = (1, 3) | A₄ = Down | S₅ = (2, 3) |
+| 6 | S₅ = (2, 3) | A₅ = Down | S₆ = (3, 3) |
+| 7 | S₆ = (3, 3) | A₆ = Right | S₇ = (3, 4) |
+| 8 | S₇ = (3, 4) | A₇ = Right | S₈ = (3, 5) |
+| 9 | S₈ = (3, 5) | A₈ = Up | S₉ = (2, 5) |
+| 10 | S₉ = (2, 5) | A₉ = Up | S₁₀ = (1, 5) |
+| 11 | S₁₀ = (1, 5) | A₁₀ = Right | S₁₁ = (1, 6) |
+| 12 | S₁₁ = (1, 6) | A₁₁ = Right | S₁₂ = (1, 7) |
+| 13 | S₁₂ = (1, 7) | A₁₂ = Down | S₁₃ = (2, 7) |
+| 14 | S₁₃ = (2, 7) | A₁₃ = Down | S₁₄ = (3, 7) |
+| 15 | S₁₄ = (3, 7) | A₁₄ = Right | S₁₅ = (3, 8) |
+| 16 | S₁₅ = (3, 8) | A₁₅ = Right toward trophy | S₁₆ = Trophy (terminal) |
+
+![Episode 30 robot trajectory](Episode30Run.png)
+
+
 - **A3.** Slide 8: find the γ where the agent switches from *Feast later* to *Snack now*. Record G(snack) and G(feast) at γ = 0.8 and γ = 0.9.
+
+γ = 0.8
+G(snack) = 2 × γ⁰ = 2.00
+G(feast) = 10 × γ⁹ = 10 × 0.134 = 1.34
+The agent prefers Snack now → short-sighted
+
+γ = 0.83
+G(snack) = 2 × γ⁰ = 2.00
+G(feast) = 10 × γ⁹ = 10 × 0.187 = 1.87
+The agent prefers Snack now → short-sighted
+
+γ = 0.84
+G(snack) = 2 × γ⁰ = 2.00
+G(feast) = 10 × γ⁹ = 10 × 0.208 = 2.08
+The agent prefers Feast later → far-sighted
+
+γ = 0.9
+G(snack) = 2 × γ⁰ = 2.00
+G(feast) = 10 × γ⁹ = 10 × 0.387 = 3.87
+The agent prefers Feast later → far-sighted
 
 **Ask**
 
@@ -83,6 +142,8 @@ Each partner answers alone, then compare.
 > On my slide 6 the rewards in one episode were R₁ = 0, R₂ = +1, R₃ = +5, R₄ = 0, R₅ = +10. Compute the return G₀ with γ = 0.9 using Gₜ = Rₜ₊₁ + γRₜ₊₂ + γ²Rₜ₊₃ + ⋯. Show every term.
 
 Your own prompt: for example, ask why the reward for action Aₜ is written **Rₜ₊₁** and not Rₜ.
+
+> 
 
 **Verify:** check the G₀ calculation term by term with a calculator. Check the γ analogy against slide 8. Is the slide 5 robot’s behaviour consistent with what the AI said about trial and error?
 
@@ -115,8 +176,39 @@ The demos use this rule for slipping: the agent moves as intended 90% of the tim
 **Explore (no AI)**
 
 - **C1.** Slide 16: put the agent on **s₈** and try **Right** 100 times. How many went as intended? Then put it on **s₃** and try **Right** 100 times. What is the average reward, and why is it negative?
+
+From s₈, action Right: 90% → s₉ (r = 10) · 5.0% → s₅ (r = 0) · 5.0% → s₇ (r = 0)
+100 tries: 90 went as intended, 10 slipped · average reward 9.00
+
+From s₃, action Right: 90% → wall, stay in s₃ (r = -1) · 5.0% → s₆ (r = 0) · 5.0% → s₂ (r = 0) 
+100 tries: 85 went as intended, 15 slipped · average reward -0.85
+
+Since s₃ is an edge tile situated in the top-right-most corner, moving to the right would make the robot bump into a wall which is a cause for demerits or punishment. With the probablity set at 90%, this would incur a great portion of the tries to stay in place thus causing a notably greatly negative average reward.
+
 - **C2.** Slide 18: step to the end. Record the four action values for s₈ (Right, Up, Left, Down).
+
+| Action | Weighted outcome terms | Value |
+|:---|:---|---:|
+| → Right | 0.9 × (10 + 0.9 × 0) → s₉<br>0.05 × (0 + 0.9 × 0) → s₅<br>0.05 × (0 + 0.9 × 0) → s₇ | 9.00 |
+| ↑ Up | 0.9 × (0 + 0.9 × 0) → s₅<br>0.05 × (0 + 0.9 × 0) → s₇<br>0.05 × (10 + 0.9 × 0) → s₉ | 0.50 |
+| ← Left | 0.9 × (0 + 0.9 × 0) → s₇<br>0.05 × (0 + 0.9 × 0) → s₅<br>0.05 × (10 + 0.9 × 0) → s₉ | 0.50 |
+| ↓ Down | 0.9 × (−1 + 0.9 × 0) → wall<br>0.033 × (0 + 0.9 × 0) → s₅<br>0.033 × (0 + 0.9 × 0) → s₇<br>0.033 × (10 + 0.9 × 0) → s₉ | −0.57 |
+
+
 - **C3.** Slide 19: *Run to convergence* with γ = 0.9, slip 10%. Record V(s₁), V(s₅), V(s₈). Then tick **s₆ is a cliff**, run again, and record V(s₃) and the arrow in s₃.
+
+| Run to convergence |
+| State value | After 17 sweeps |
+|:---|---:|
+| V(s₁) | 6.96 |
+| V(s₅) | 8.68 |
+| V(s₈) | 9.78 |
+
+| s₆ is a cliff |
+| State | Value | Arrow |
+|:---|---:|:---|
+| s₃ | 4.67 | ← Left |
+
 
 **Ask**
 
@@ -175,11 +267,23 @@ Close the chats. **Each partner answers on their own half of the sheet.** Don’
 
 **E1.** Name the four things in the agent–environment loop, and say which one is the agent’s **only** learning signal.
 
+_Action, Environment, Rewards, Feedback Loop. Rewards is what prompts the agent to learn._
+
 **E2.** With γ = 0.9, is +10 three steps from now worth more or less than +8 right now? Show the multiplication.
+
+G(snack) = 2 × γ⁰ = 2.00
+G(feast) = 10 × γ⁹ = 10 × 0.387 = 3.87
+The agent prefers Feast later → far-sighted
+
+_At γ = 0.9, the agent have become far-sighted and would very much prefer to feast later. The +10 three steps from now would be of more worth than than of the +8 now._
 
 **E3.** In one sentence: why did the agent on slide 19 avoid walking past the cliff even though the path is shorter?
 
+_The agent avoided walking past the cliff as this would incur great punishment upon it which is a metric that they ough to minimize as part of their learning process._
+
 **E4.** Why can’t we store a Q-table for an Atari game played from pixels, and what replaces it?
+
+_This is because the complexity of learning grows exponentially with the number of possible states or actions. Thus, in considering playing the Atari game from pixels, we would incur great complexities to the learning of the agent, especially considering the myriad of states and actions that may arise in one simple action in this game. Since, the breaking tiles, the platform and the ball consist of more than a single pixel, it is more understandable to make use of larger_
 
 ## What to put in your repository
 
