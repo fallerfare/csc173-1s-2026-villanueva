@@ -1,0 +1,134 @@
+{
+  "mode": "smoke",
+  "fer_csv": "data/fer2013.csv",
+  "plus_csv": "data/fer2013new.csv",
+  "fer_zip": "",
+  "fer_sha256": "3b8d9617d1017f34733c8f2474d7784c563ce86c40a86ac12c2d37cc968f871b",
+  "plus_sha256": "",
+  "batch_gpu": 128,
+  "batch_cpu": 48,
+  "amp": true,
+  "split_seed": 124,
+  "dropout": 0.25,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "patience": 5,
+  "calibration_lr": 0.01,
+  "temperature_width": 16,
+  "ece_bins": 15,
+  "benchmark_repeats": 30,
+  "FORCE_REEXTRACT": false,
+  "FORCE_REPROCESS": false,
+  "FORCE_RETRAIN": false,
+  "FORCE_RECALIBRATE": false,
+  "RESUME_INTERRUPTED_RUNS": true,
+  "smoke": {
+    "models": [
+      "cnn"
+    ],
+    "seeds": [
+      42
+    ],
+    "cap": 0,
+    "epochs": 2,
+    "calibration_epochs": 2,
+    "regions": [
+      "eyes",
+      "mouth"
+    ],
+    "severities": [
+      0.5
+    ],
+    "patterns": [
+      [
+        "rectangle",
+        "solid"
+      ],
+      [
+        "ellipse",
+        "noise"
+      ]
+    ],
+    "mc_draws": 3,
+    "resamples": 99
+  },
+  "pilot": {
+    "models": [
+      "cnn",
+      "mini_xception"
+    ],
+    "seeds": [
+      42
+    ],
+    "cap": 1024,
+    "epochs": 4,
+    "calibration_epochs": 5,
+    "regions": [
+      "eyes",
+      "nose",
+      "mouth",
+      "partial"
+    ],
+    "severities": [
+      0.5
+    ],
+    "patterns": [
+      [
+        "rectangle",
+        "solid"
+      ],
+      [
+        "ellipse",
+        "noise"
+      ]
+    ],
+    "mc_draws": 5,
+    "resamples": 499
+  },
+  "full": {
+    "models": [
+      "cnn",
+      "mini_xception",
+      "mobilenet"
+    ],
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "cap": 0,
+    "epochs": 35,
+    "calibration_epochs": 15,
+    "regions": [
+      "eyes",
+      "nose",
+      "mouth",
+      "partial"
+    ],
+    "severities": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "patterns": [
+      [
+        "rectangle",
+        "solid"
+      ],
+      [
+        "ellipse",
+        "solid"
+      ],
+      [
+        "rectangle",
+        "noise"
+      ],
+      [
+        "ellipse",
+        "noise"
+      ]
+    ],
+    "mc_draws": 10,
+    "resamples": 1999
+  }
+}
