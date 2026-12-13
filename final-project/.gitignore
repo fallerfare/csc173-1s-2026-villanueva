@@ -1,0 +1,6 @@
+# Download FER2013 and FER+ locally.
+/data/
+/outputs/*/extracted/
+/outputs/*/.writer.lock
+.ipynb_checkpoints/
+__pycache__/
