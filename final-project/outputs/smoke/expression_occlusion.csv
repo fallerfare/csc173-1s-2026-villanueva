@@ -1,0 +1,15 @@
+run_id,expression,support,region,clean,target,random,drop_pp,placement_pp
+31109b167e97a97a57391da3,anger,8,eyes,0.0,0.0,0.0,0.0,0.0
+31109b167e97a97a57391da3,anger,8,mouth,0.0,0.0,0.0,0.0,0.0
+31109b167e97a97a57391da3,disgust,8,eyes,1.0,1.0,1.0,0.0,0.0
+31109b167e97a97a57391da3,disgust,8,mouth,1.0,1.0,1.0,0.0,0.0
+31109b167e97a97a57391da3,fear,8,eyes,0.0,0.0,0.0,0.0,0.0
+31109b167e97a97a57391da3,fear,8,mouth,0.0,0.0,0.0,0.0,0.0
+31109b167e97a97a57391da3,happiness,8,eyes,0.0,0.0,0.0,0.0,0.0
+31109b167e97a97a57391da3,happiness,8,mouth,0.0,0.0,0.0,0.0,0.0
+31109b167e97a97a57391da3,neutral,8,eyes,0.0,0.0,0.0,0.0,0.0
+31109b167e97a97a57391da3,neutral,8,mouth,0.0,0.0,0.0,0.0,0.0
+31109b167e97a97a57391da3,sadness,8,eyes,0.0,0.0,0.0,0.0,0.0
+31109b167e97a97a57391da3,sadness,8,mouth,0.0,0.0,0.0,0.0,0.0
+31109b167e97a97a57391da3,surprise,8,eyes,0.0,0.0,0.0,0.0,0.0
+31109b167e97a97a57391da3,surprise,8,mouth,0.0,0.0,0.0,0.0,0.0
