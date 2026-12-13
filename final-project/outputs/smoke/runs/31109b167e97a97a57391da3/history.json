@@ -1,0 +1,18 @@
+[
+  {
+    "epoch": 1,
+    "train_nll": 2.4469832079751153,
+    "selection_nll": 1.9474798440933228,
+    "train_accuracy": 0.15,
+    "selection_accuracy": 0.14285714285714285,
+    "lr": 0.001
+  },
+  {
+    "epoch": 2,
+    "train_nll": 2.0700125898633686,
+    "selection_nll": 1.9479329586029053,
+    "train_accuracy": 0.1357142857142857,
+    "selection_accuracy": 0.14285714285714285,
+    "lr": 0.001
+  }
+]

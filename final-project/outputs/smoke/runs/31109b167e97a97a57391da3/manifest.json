@@ -1,0 +1,276 @@
+{
+  "run_id": "31109b167e97a97a57391da3",
+  "architecture": "cnn",
+  "seed": 42,
+  "dataset": "d6a43cca169a3791fa714e1f",
+  "configuration": {
+    "mode": "smoke",
+    "fer_csv": "data/fer2013.csv",
+    "plus_csv": "data/fer2013new.csv",
+    "fer_zip": "",
+    "fer_sha256": "",
+    "plus_sha256": "",
+    "batch_gpu": 128,
+    "batch_cpu": 48,
+    "amp": true,
+    "split_seed": 124,
+    "dropout": 0.25,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "patience": 5,
+    "calibration_lr": 0.01,
+    "temperature_width": 16,
+    "ece_bins": 15,
+    "benchmark_repeats": 30,
+    "smoke": {
+      "models": [
+        "cnn"
+      ],
+      "seeds": [
+        42
+      ],
+      "cap": 0,
+      "epochs": 2,
+      "calibration_epochs": 2,
+      "regions": [
+        "eyes",
+        "mouth"
+      ],
+      "severities": [
+        0.5
+      ],
+      "patterns": [
+        [
+          "rectangle",
+          "solid"
+        ],
+        [
+          "ellipse",
+          "noise"
+        ]
+      ],
+      "mc_draws": 3,
+      "resamples": 99
+    },
+    "pilot": {
+      "models": [
+        "cnn",
+        "mini_xception"
+      ],
+      "seeds": [
+        42
+      ],
+      "cap": 1024,
+      "epochs": 4,
+      "calibration_epochs": 5,
+      "regions": [
+        "eyes",
+        "nose",
+        "mouth",
+        "partial"
+      ],
+      "severities": [
+        0.5
+      ],
+      "patterns": [
+        [
+          "rectangle",
+          "solid"
+        ],
+        [
+          "ellipse",
+          "noise"
+        ]
+      ],
+      "mc_draws": 5,
+      "resamples": 499
+    },
+    "full": {
+      "models": [
+        "cnn",
+        "mini_xception",
+        "mobilenet"
+      ],
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "cap": 0,
+      "epochs": 35,
+      "calibration_epochs": 15,
+      "regions": [
+        "eyes",
+        "nose",
+        "mouth",
+        "partial"
+      ],
+      "severities": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "patterns": [
+        [
+          "rectangle",
+          "solid"
+        ],
+        [
+          "ellipse",
+          "solid"
+        ],
+        [
+          "rectangle",
+          "noise"
+        ],
+        [
+          "ellipse",
+          "noise"
+        ]
+      ],
+      "mc_draws": 10,
+      "resamples": 1999
+    }
+  },
+  "split_counts": {
+    "train": 140,
+    "selection": 42,
+    "calibration": 42,
+    "test": 56
+  },
+  "conditions": [
+    [
+      "clean",
+      0,
+      "rectangle",
+      "solid",
+      false
+    ],
+    [
+      "eyes",
+      0.5,
+      "rectangle",
+      "solid",
+      false
+    ],
+    [
+      "eyes",
+      0.5,
+      "rectangle",
+      "solid",
+      true
+    ],
+    [
+      "eyes",
+      0.5,
+      "ellipse",
+      "noise",
+      false
+    ],
+    [
+      "eyes",
+      0.5,
+      "ellipse",
+      "noise",
+      true
+    ],
+    [
+      "mouth",
+      0.5,
+      "rectangle",
+      "solid",
+      false
+    ],
+    [
+      "mouth",
+      0.5,
+      "rectangle",
+      "solid",
+      true
+    ],
+    [
+      "mouth",
+      0.5,
+      "ellipse",
+      "noise",
+      false
+    ],
+    [
+      "mouth",
+      0.5,
+      "ellipse",
+      "noise",
+      true
+    ]
+  ],
+  "calibration_methods": [
+    "softmax",
+    "global",
+    "logit",
+    "visibility",
+    "joint",
+    "mc_dropout"
+  ],
+  "runtime": {
+    "device": "cpu",
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "gpu": null,
+    "amp": false
+  },
+  "code": "0409731426f34d8ce22104e8",
+  "status": "COMPLETED",
+  "created": "2026-12-02T11:14:03.740955+00:00",
+  "started": "2026-12-02T11:14:03.756641+00:00",
+  "ended": "2026-12-02T11:14:07.680260+00:00",
+  "error": null,
+  "table_keys": {
+    "metrics": [
+      "run_id",
+      "condition",
+      "method"
+    ],
+    "per_class": [
+      "run_id",
+      "condition",
+      "method",
+      "expression"
+    ],
+    "confusion": [
+      "run_id",
+      "condition",
+      "method",
+      "actual",
+      "predicted"
+    ],
+    "efficiency": [
+      "run_id",
+      "method"
+    ]
+  },
+  "table_hashes": {
+    "metrics": "f6d22bc81847d1d1ee4b7b49",
+    "per_class": "22b4b19523a56d48ca534866",
+    "confusion": "bf982d7733fc0d7685e0e82c",
+    "efficiency": "62d62294b8320ef36e2ef06f"
+  },
+  "hashes": {
+    "latest.pt": "527cc69449d48f9c808162c4409c0355a29bf4e47fc34107a4d20b426a45aaee",
+    "best.pt": "27c2069a49fd00352c8506edf635121dd9d6a65b9fc6d467c99fc1172648cce2",
+    "history.json": "d43930935e1f804d5881b4f0f925d3267a31e7a97a3aec35dc78b2b169bcd2c9",
+    "calibration_logits.pt": "2c840d0a742307f6f119943834cecfab88e3c61edbfbaecba644c159da279384",
+    "calibrators/global.pt": "3cb26e2d84f52ecd3fb842e91c0c79f50ba9b7fce6fbaa3af24db70be1929c68",
+    "calibrators/logit.pt": "edc02309e5d4eac3b3e470d9e30c04214567d46ac4d99a9a00aa98118954bb01",
+    "calibrators/visibility.pt": "8aded8457095872bbba9339a3d360ab6119b43321515f15e0683001ca079eb79",
+    "calibrators/joint.pt": "4b250309332ad3e16b9776d13f93c8c5aed1266706814754bbe3b155cde76794",
+    "predictions/clean.pt": "7aaaab214f4a958847af547527ac06a93b1054b716c5dbc4a3798f160c6305c8",
+    "predictions/eyes_0.5_rectangle_solid_target.pt": "c7785ace5129877d11bc43c8cf1438b9e39f6fe6e978a0df9b109f37a07feb3b",
+    "predictions/eyes_0.5_rectangle_solid_random.pt": "725974dabb7ab08e29bc948d3cfba79e215b33ffaf91c9240694da00d716cdae",
+    "predictions/eyes_0.5_ellipse_noise_target.pt": "49160936865aa3a5778cbdf1b6a7697aae309ae0c4685ad7b3c0dfc761c82156",
+    "predictions/eyes_0.5_ellipse_noise_random.pt": "a578f976fb7bfde5f748a119b8eef401ccc3d76844a1f1da18a63b585c40c22c",
+    "predictions/mouth_0.5_rectangle_solid_target.pt": "636ce3dd3e31ea53b2442239dba2530147dda81fdeddc09d2f354238da6924c8",
+    "predictions/mouth_0.5_rectangle_solid_random.pt": "90989f46cf91c567fa239a87c8cabb2d23b766192539f1b397073fdf3ee55b63",
+    "predictions/mouth_0.5_ellipse_noise_target.pt": "ef610b6881532b38d56aeb7248a9ac6da7735c056db3d1aecf5b1519b63ae9a2",
+    "predictions/mouth_0.5_ellipse_noise_random.pt": "02af6ae8b16d0526706a69dc6e39486456f1be663333729e9f41c0965ba4118c"
+  }
+}
