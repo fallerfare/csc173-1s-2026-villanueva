@@ -1,0 +1,980 @@
+{
+  "run_id": "68c92dd4cd3d4ce9ad4b4caa",
+  "architecture": "mini_xception",
+  "seed": 44,
+  "dataset": "437e0e5e3926b770ae64f2bf",
+  "configuration": {
+    "mode": "full",
+    "fer_csv": "data/fer2013.csv",
+    "plus_csv": "data/fer2013new.csv",
+    "fer_zip": "",
+    "fer_sha256": "3b8d9617d1017f34733c8f2474d7784c563ce86c40a86ac12c2d37cc968f871b",
+    "plus_sha256": "",
+    "batch_gpu": 128,
+    "batch_cpu": 48,
+    "amp": true,
+    "split_seed": 124,
+    "dropout": 0.25,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "patience": 5,
+    "calibration_lr": 0.01,
+    "temperature_width": 16,
+    "ece_bins": 15,
+    "benchmark_repeats": 30,
+    "smoke": {
+      "models": [
+        "cnn"
+      ],
+      "seeds": [
+        42
+      ],
+      "cap": 0,
+      "epochs": 2,
+      "calibration_epochs": 2,
+      "regions": [
+        "eyes",
+        "mouth"
+      ],
+      "severities": [
+        0.5
+      ],
+      "patterns": [
+        [
+          "rectangle",
+          "solid"
+        ],
+        [
+          "ellipse",
+          "noise"
+        ]
+      ],
+      "mc_draws": 3,
+      "resamples": 99
+    },
+    "pilot": {
+      "models": [
+        "cnn",
+        "mini_xception"
+      ],
+      "seeds": [
+        42
+      ],
+      "cap": 1024,
+      "epochs": 4,
+      "calibration_epochs": 5,
+      "regions": [
+        "eyes",
+        "nose",
+        "mouth",
+        "partial"
+      ],
+      "severities": [
+        0.5
+      ],
+      "patterns": [
+        [
+          "rectangle",
+          "solid"
+        ],
+        [
+          "ellipse",
+          "noise"
+        ]
+      ],
+      "mc_draws": 5,
+      "resamples": 499
+    },
+    "full": {
+      "models": [
+        "cnn",
+        "mini_xception",
+        "mobilenet"
+      ],
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "cap": 0,
+      "epochs": 35,
+      "calibration_epochs": 15,
+      "regions": [
+        "eyes",
+        "nose",
+        "mouth",
+        "partial"
+      ],
+      "severities": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "patterns": [
+        [
+          "rectangle",
+          "solid"
+        ],
+        [
+          "ellipse",
+          "solid"
+        ],
+        [
+          "rectangle",
+          "noise"
+        ],
+        [
+          "ellipse",
+          "noise"
+        ]
+      ],
+      "mc_draws": 10,
+      "resamples": 1999
+    }
+  },
+  "split_counts": {
+    "train": 26912,
+    "selection": 1754,
+    "calibration": 1754,
+    "test": 3557
+  },
+  "conditions": [
+    [
+      "clean",
+      0,
+      "rectangle",
+      "solid",
+      false
+    ],
+    [
+      "eyes",
+      0.25,
+      "rectangle",
+      "solid",
+      false
+    ],
+    [
+      "eyes",
+      0.25,
+      "rectangle",
+      "solid",
+      true
+    ],
+    [
+      "eyes",
+      0.25,
+      "ellipse",
+      "solid",
+      false
+    ],
+    [
+      "eyes",
+      0.25,
+      "ellipse",
+      "solid",
+      true
+    ],
+    [
+      "eyes",
+      0.25,
+      "rectangle",
+      "noise",
+      false
+    ],
+    [
+      "eyes",
+      0.25,
+      "rectangle",
+      "noise",
+      true
+    ],
+    [
+      "eyes",
+      0.25,
+      "ellipse",
+      "noise",
+      false
+    ],
+    [
+      "eyes",
+      0.25,
+      "ellipse",
+      "noise",
+      true
+    ],
+    [
+      "eyes",
+      0.5,
+      "rectangle",
+      "solid",
+      false
+    ],
+    [
+      "eyes",
+      0.5,
+      "rectangle",
+      "solid",
+      true
+    ],
+    [
+      "eyes",
+      0.5,
+      "ellipse",
+      "solid",
+      false
+    ],
+    [
+      "eyes",
+      0.5,
+      "ellipse",
+      "solid",
+      true
+    ],
+    [
+      "eyes",
+      0.5,
+      "rectangle",
+      "noise",
+      false
+    ],
+    [
+      "eyes",
+      0.5,
+      "rectangle",
+      "noise",
+      true
+    ],
+    [
+      "eyes",
+      0.5,
+      "ellipse",
+      "noise",
+      false
+    ],
+    [
+      "eyes",
+      0.5,
+      "ellipse",
+      "noise",
+      true
+    ],
+    [
+      "eyes",
+      0.75,
+      "rectangle",
+      "solid",
+      false
+    ],
+    [
+      "eyes",
+      0.75,
+      "rectangle",
+      "solid",
+      true
+    ],
+    [
+      "eyes",
+      0.75,
+      "ellipse",
+      "solid",
+      false
+    ],
+    [
+      "eyes",
+      0.75,
+      "ellipse",
+      "solid",
+      true
+    ],
+    [
+      "eyes",
+      0.75,
+      "rectangle",
+      "noise",
+      false
+    ],
+    [
+      "eyes",
+      0.75,
+      "rectangle",
+      "noise",
+      true
+    ],
+    [
+      "eyes",
+      0.75,
+      "ellipse",
+      "noise",
+      false
+    ],
+    [
+      "eyes",
+      0.75,
+      "ellipse",
+      "noise",
+      true
+    ],
+    [
+      "nose",
+      0.25,
+      "rectangle",
+      "solid",
+      false
+    ],
+    [
+      "nose",
+      0.25,
+      "rectangle",
+      "solid",
+      true
+    ],
+    [
+      "nose",
+      0.25,
+      "ellipse",
+      "solid",
+      false
+    ],
+    [
+      "nose",
+      0.25,
+      "ellipse",
+      "solid",
+      true
+    ],
+    [
+      "nose",
+      0.25,
+      "rectangle",
+      "noise",
+      false
+    ],
+    [
+      "nose",
+      0.25,
+      "rectangle",
+      "noise",
+      true
+    ],
+    [
+      "nose",
+      0.25,
+      "ellipse",
+      "noise",
+      false
+    ],
+    [
+      "nose",
+      0.25,
+      "ellipse",
+      "noise",
+      true
+    ],
+    [
+      "nose",
+      0.5,
+      "rectangle",
+      "solid",
+      false
+    ],
+    [
+      "nose",
+      0.5,
+      "rectangle",
+      "solid",
+      true
+    ],
+    [
+      "nose",
+      0.5,
+      "ellipse",
+      "solid",
+      false
+    ],
+    [
+      "nose",
+      0.5,
+      "ellipse",
+      "solid",
+      true
+    ],
+    [
+      "nose",
+      0.5,
+      "rectangle",
+      "noise",
+      false
+    ],
+    [
+      "nose",
+      0.5,
+      "rectangle",
+      "noise",
+      true
+    ],
+    [
+      "nose",
+      0.5,
+      "ellipse",
+      "noise",
+      false
+    ],
+    [
+      "nose",
+      0.5,
+      "ellipse",
+      "noise",
+      true
+    ],
+    [
+      "nose",
+      0.75,
+      "rectangle",
+      "solid",
+      false
+    ],
+    [
+      "nose",
+      0.75,
+      "rectangle",
+      "solid",
+      true
+    ],
+    [
+      "nose",
+      0.75,
+      "ellipse",
+      "solid",
+      false
+    ],
+    [
+      "nose",
+      0.75,
+      "ellipse",
+      "solid",
+      true
+    ],
+    [
+      "nose",
+      0.75,
+      "rectangle",
+      "noise",
+      false
+    ],
+    [
+      "nose",
+      0.75,
+      "rectangle",
+      "noise",
+      true
+    ],
+    [
+      "nose",
+      0.75,
+      "ellipse",
+      "noise",
+      false
+    ],
+    [
+      "nose",
+      0.75,
+      "ellipse",
+      "noise",
+      true
+    ],
+    [
+      "mouth",
+      0.25,
+      "rectangle",
+      "solid",
+      false
+    ],
+    [
+      "mouth",
+      0.25,
+      "rectangle",
+      "solid",
+      true
+    ],
+    [
+      "mouth",
+      0.25,
+      "ellipse",
+      "solid",
+      false
+    ],
+    [
+      "mouth",
+      0.25,
+      "ellipse",
+      "solid",
+      true
+    ],
+    [
+      "mouth",
+      0.25,
+      "rectangle",
+      "noise",
+      false
+    ],
+    [
+      "mouth",
+      0.25,
+      "rectangle",
+      "noise",
+      true
+    ],
+    [
+      "mouth",
+      0.25,
+      "ellipse",
+      "noise",
+      false
+    ],
+    [
+      "mouth",
+      0.25,
+      "ellipse",
+      "noise",
+      true
+    ],
+    [
+      "mouth",
+      0.5,
+      "rectangle",
+      "solid",
+      false
+    ],
+    [
+      "mouth",
+      0.5,
+      "rectangle",
+      "solid",
+      true
+    ],
+    [
+      "mouth",
+      0.5,
+      "ellipse",
+      "solid",
+      false
+    ],
+    [
+      "mouth",
+      0.5,
+      "ellipse",
+      "solid",
+      true
+    ],
+    [
+      "mouth",
+      0.5,
+      "rectangle",
+      "noise",
+      false
+    ],
+    [
+      "mouth",
+      0.5,
+      "rectangle",
+      "noise",
+      true
+    ],
+    [
+      "mouth",
+      0.5,
+      "ellipse",
+      "noise",
+      false
+    ],
+    [
+      "mouth",
+      0.5,
+      "ellipse",
+      "noise",
+      true
+    ],
+    [
+      "mouth",
+      0.75,
+      "rectangle",
+      "solid",
+      false
+    ],
+    [
+      "mouth",
+      0.75,
+      "rectangle",
+      "solid",
+      true
+    ],
+    [
+      "mouth",
+      0.75,
+      "ellipse",
+      "solid",
+      false
+    ],
+    [
+      "mouth",
+      0.75,
+      "ellipse",
+      "solid",
+      true
+    ],
+    [
+      "mouth",
+      0.75,
+      "rectangle",
+      "noise",
+      false
+    ],
+    [
+      "mouth",
+      0.75,
+      "rectangle",
+      "noise",
+      true
+    ],
+    [
+      "mouth",
+      0.75,
+      "ellipse",
+      "noise",
+      false
+    ],
+    [
+      "mouth",
+      0.75,
+      "ellipse",
+      "noise",
+      true
+    ],
+    [
+      "partial",
+      0.25,
+      "rectangle",
+      "solid",
+      false
+    ],
+    [
+      "partial",
+      0.25,
+      "rectangle",
+      "solid",
+      true
+    ],
+    [
+      "partial",
+      0.25,
+      "ellipse",
+      "solid",
+      false
+    ],
+    [
+      "partial",
+      0.25,
+      "ellipse",
+      "solid",
+      true
+    ],
+    [
+      "partial",
+      0.25,
+      "rectangle",
+      "noise",
+      false
+    ],
+    [
+      "partial",
+      0.25,
+      "rectangle",
+      "noise",
+      true
+    ],
+    [
+      "partial",
+      0.25,
+      "ellipse",
+      "noise",
+      false
+    ],
+    [
+      "partial",
+      0.25,
+      "ellipse",
+      "noise",
+      true
+    ],
+    [
+      "partial",
+      0.5,
+      "rectangle",
+      "solid",
+      false
+    ],
+    [
+      "partial",
+      0.5,
+      "rectangle",
+      "solid",
+      true
+    ],
+    [
+      "partial",
+      0.5,
+      "ellipse",
+      "solid",
+      false
+    ],
+    [
+      "partial",
+      0.5,
+      "ellipse",
+      "solid",
+      true
+    ],
+    [
+      "partial",
+      0.5,
+      "rectangle",
+      "noise",
+      false
+    ],
+    [
+      "partial",
+      0.5,
+      "rectangle",
+      "noise",
+      true
+    ],
+    [
+      "partial",
+      0.5,
+      "ellipse",
+      "noise",
+      false
+    ],
+    [
+      "partial",
+      0.5,
+      "ellipse",
+      "noise",
+      true
+    ],
+    [
+      "partial",
+      0.75,
+      "rectangle",
+      "solid",
+      false
+    ],
+    [
+      "partial",
+      0.75,
+      "rectangle",
+      "solid",
+      true
+    ],
+    [
+      "partial",
+      0.75,
+      "ellipse",
+      "solid",
+      false
+    ],
+    [
+      "partial",
+      0.75,
+      "ellipse",
+      "solid",
+      true
+    ],
+    [
+      "partial",
+      0.75,
+      "rectangle",
+      "noise",
+      false
+    ],
+    [
+      "partial",
+      0.75,
+      "rectangle",
+      "noise",
+      true
+    ],
+    [
+      "partial",
+      0.75,
+      "ellipse",
+      "noise",
+      false
+    ],
+    [
+      "partial",
+      0.75,
+      "ellipse",
+      "noise",
+      true
+    ]
+  ],
+  "calibration_methods": [
+    "softmax",
+    "global",
+    "logit",
+    "visibility",
+    "joint",
+    "mc_dropout"
+  ],
+  "runtime": {
+    "device": "cuda",
+    "torch": "2.15.0+cu132",
+    "torchvision": "0.29.2+cu132",
+    "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+    "amp": true
+  },
+  "code": "0409731426f34d8ce22104e8",
+  "status": "COMPLETED",
+  "created": "2026-12-05T14:09:55.021626+00:00",
+  "started": "2026-12-05T14:09:55.033479+00:00",
+  "ended": "2026-12-05T14:13:41.547907+00:00",
+  "error": null,
+  "table_keys": {
+    "metrics": [
+      "run_id",
+      "condition",
+      "method"
+    ],
+    "per_class": [
+      "run_id",
+      "condition",
+      "method",
+      "expression"
+    ],
+    "confusion": [
+      "run_id",
+      "condition",
+      "method",
+      "actual",
+      "predicted"
+    ],
+    "efficiency": [
+      "run_id",
+      "method"
+    ]
+  },
+  "table_hashes": {
+    "metrics": "317409debad61b4d36e1b44b",
+    "per_class": "78ad7d62af952cc695666857",
+    "confusion": "19147867df2dd46462e22b7f",
+    "efficiency": "0791a5b582cdddecc2717af8"
+  },
+  "hashes": {
+    "latest.pt": "3c87fe5f46ee976447578106ebd9c1d2e3143934e709f4456868302a78328cec",
+    "best.pt": "4d9ab74724bb019df4b761a29bb01ae32ad49a5241a487746c6b04eab07f6616",
+    "history.json": "c2fb153a368ab112901337091a733f50fdd4c56a943c5618417c0fbd751727e7",
+    "calibration_logits.pt": "90432e4f8e41447962443ab1333a365ec6a453fc86bdd508d7d8f779ecd9636f",
+    "calibrators/global.pt": "9809a3356cacd79f252d63843910110466e4134c4238f963d20863990eebf8b8",
+    "calibrators/logit.pt": "c2d9bb55bf21d196f0ee4f44c7eb6f63ee1824db413f2503342c9cb3db46ca8f",
+    "calibrators/visibility.pt": "0116840845a650e3469f8147fdb7cc944954496bfc44ad15c20932e78acf5824",
+    "calibrators/joint.pt": "7ae4e22b88561ed6d20910026bff180565b7fa2b0cd6aef5dc08012de9c8a623",
+    "predictions/clean.pt": "0afdb25726968d7e97eb3036ac85f537ddd7deb815b66a57d0e1f7488c8ce942",
+    "predictions/eyes_0.25_rectangle_solid_target.pt": "c0c560f4ae034ba18d5483d4e2a6de1ddbdf7c9ff64ce8a8f6f2f2fb79d12748",
+    "predictions/eyes_0.25_rectangle_solid_random.pt": "206e5b8292e51526cc61c9f067397bf595d118d17256eb271f98131e422f9c78",
+    "predictions/eyes_0.25_ellipse_solid_target.pt": "ec7ddce71d17bc0df010ec05a461ac3e716aa82d1df0cd96cd9525b2e524137d",
+    "predictions/eyes_0.25_ellipse_solid_random.pt": "4e7724051eb8405606d2941858a75861c933ba5fad96fb5541b5802b8481681a",
+    "predictions/eyes_0.25_rectangle_noise_target.pt": "a6118b342e13b0d92aa89894b8a2f110fa18e6d4d1a86fb80a0ead559ed8f937",
+    "predictions/eyes_0.25_rectangle_noise_random.pt": "272d18d95a2dc83f5cb5f8a9cb31d0ddc5bdeec7b296e558d1a74d70855e844c",
+    "predictions/eyes_0.25_ellipse_noise_target.pt": "585878c081ebe42d125ef557f47bbe0a03d17122e3d31f0206ed31812ce535d2",
+    "predictions/eyes_0.25_ellipse_noise_random.pt": "2df1b96fdc5fa39f4ef35571ce6896d4c3d99b1fc424261f2fc3e74c986b4077",
+    "predictions/eyes_0.5_rectangle_solid_target.pt": "529652494af771a70a56be039df33ddad10dd6092a9891e96f6ea37fe2412bee",
+    "predictions/eyes_0.5_rectangle_solid_random.pt": "fb840c15088f3f337053ffcf2e41d4279a01f1f97379059cada61ef75af44216",
+    "predictions/eyes_0.5_ellipse_solid_target.pt": "7324faf1f67cc07254ee5ded34eb7e59ecc74099fd570db806b8d70cf5b65e9e",
+    "predictions/eyes_0.5_ellipse_solid_random.pt": "cb74331d8e21caba731d1525f4c29ee23a3b482d31a34fe4a0c0bfe30de493c2",
+    "predictions/eyes_0.5_rectangle_noise_target.pt": "b0a9608df49b12c0f1d294e14ece29e62a5e954a7f59ed5f895cb3014ae73631",
+    "predictions/eyes_0.5_rectangle_noise_random.pt": "e2b1071656d0bf797dda8eee3b09675a7977dfc03a9402e177ccdba62a94e0a4",
+    "predictions/eyes_0.5_ellipse_noise_target.pt": "0a2d3a6fb65f257bc4f3b8c70b9b7873ae15f5f9b318a628d5cf7d43173596ad",
+    "predictions/eyes_0.5_ellipse_noise_random.pt": "c65129bbae172b5919f193126bb6f39a2675fab266e1ab78aaf340c580cc05d6",
+    "predictions/eyes_0.75_rectangle_solid_target.pt": "58a8361774bc4acb987aafe0daddb4b59d73e169d47f9f57400c77b81e2b19ce",
+    "predictions/eyes_0.75_rectangle_solid_random.pt": "73f125b3627e557285c3f790c93968ffb470fd2b1813d43bb71635ddc9caeea7",
+    "predictions/eyes_0.75_ellipse_solid_target.pt": "3da58bf9ece5e41d963276c8159a0a62a21415680c301bd2972650b6dcf6e566",
+    "predictions/eyes_0.75_ellipse_solid_random.pt": "5115d21224d81c97eba7e6eaf788df2118a2fc0cc4fb688009af5246da8c1650",
+    "predictions/eyes_0.75_rectangle_noise_target.pt": "3f71766ec02a44bdeae5e042e2612d8b5dff516c553a2b3554254d81981c0001",
+    "predictions/eyes_0.75_rectangle_noise_random.pt": "de5c57af18ecae1d37b7bb3c902fb13078ad83b0757db058816a6180b9ee6589",
+    "predictions/eyes_0.75_ellipse_noise_target.pt": "f2328c3235ba3ded495e2b66248802bf77d4a467743443cfb01abd758c453e2b",
+    "predictions/eyes_0.75_ellipse_noise_random.pt": "f0bcdef4c95f0794e86ee17d36375c1114f552019e45a9ff83b563cc92509bfd",
+    "predictions/nose_0.25_rectangle_solid_target.pt": "5691e7d26659c5da894dc8d69b3a2ed0e465a2742264e1033a926d979fdfc398",
+    "predictions/nose_0.25_rectangle_solid_random.pt": "d23d86be902afd34022beda3c9f9fff99ba5f0ef73ae5c6d79ab4bdff1780184",
+    "predictions/nose_0.25_ellipse_solid_target.pt": "512d838ba118b7f0de9665f2cf4bc827d4dffbb308db634cc457151608b603d0",
+    "predictions/nose_0.25_ellipse_solid_random.pt": "697da6bbfe825cb9bffe8666dc3328e38652f43c25cfda0966cc57a9eb7cd6ba",
+    "predictions/nose_0.25_rectangle_noise_target.pt": "ea5fc61164b91c3827a336085d7fb04d0d5c57248c916be0ecaea80b82c2fdf7",
+    "predictions/nose_0.25_rectangle_noise_random.pt": "159fe867047144f5a267434f7f974b330de59c97f13cf406364130f7b02e4378",
+    "predictions/nose_0.25_ellipse_noise_target.pt": "6b533dea34f2a71c421b59bd477b6d6e4a84ab9e1daf9989b6cb2d1e11ee403a",
+    "predictions/nose_0.25_ellipse_noise_random.pt": "cd0781f192a57cc8dcf09e8342d2c0291bde484723b45021d0e28e9225d25cd1",
+    "predictions/nose_0.5_rectangle_solid_target.pt": "6980e42c184652e2db9bc294d0912b578a0c1af279cbb45232f87819fb833694",
+    "predictions/nose_0.5_rectangle_solid_random.pt": "a089367df1cb8954bc0306518dc79757053394b7265671d32803907bc107fd49",
+    "predictions/nose_0.5_ellipse_solid_target.pt": "624e634acf90b3942accd212fc5e94ec86d5e648198f8a90affb0482fd447d31",
+    "predictions/nose_0.5_ellipse_solid_random.pt": "695a10a2366fe7324348d81fd44342baf7e88b4016fa950e77ec5554b8e93ccb",
+    "predictions/nose_0.5_rectangle_noise_target.pt": "a00d809b955587b3952d256639157cd40e9d569576752da03db8f1a226015ae6",
+    "predictions/nose_0.5_rectangle_noise_random.pt": "c24576dc2880c602793cb2bf0718f6f6e7710cda16bbffaee0f411a2ee812eb3",
+    "predictions/nose_0.5_ellipse_noise_target.pt": "1b47b7f4338b63d3b606db1c07d1440b34d5a3c31bce642ee177563ce4da88af",
+    "predictions/nose_0.5_ellipse_noise_random.pt": "a0738e2563b5105d7449557f935c3d4dca1ea9e5c295354f82d891f583c73db0",
+    "predictions/nose_0.75_rectangle_solid_target.pt": "bbeb39e4e46b8df78328667d63a4ecd78771ab5359b363dea02fdddd3a36d74b",
+    "predictions/nose_0.75_rectangle_solid_random.pt": "51c6356b8de359a69926ea91fb0ebfca84a0b8b37d83f8aa93c8046b2cf573b7",
+    "predictions/nose_0.75_ellipse_solid_target.pt": "914c1d6136882b19e72b5877a1a25ed97c4050a96292ed732a84b11f53fc7312",
+    "predictions/nose_0.75_ellipse_solid_random.pt": "d4a022ffb99c66fb6336681e8741c300f2e710dfdf95046d9b9fb26f4b3c417b",
+    "predictions/nose_0.75_rectangle_noise_target.pt": "0b4037f0a70ec480eb961ba705f14d429378cd43a9c83e95391c5a79b7507f10",
+    "predictions/nose_0.75_rectangle_noise_random.pt": "06005c17c92ec031d33baa45cf701d9c6b970cc3c15ef3166907dffc47d1ee1e",
+    "predictions/nose_0.75_ellipse_noise_target.pt": "85fea2b22b052454b5a8739bdddf0cdd845964cf249cf4d4d2b15079e0cf61ef",
+    "predictions/nose_0.75_ellipse_noise_random.pt": "a080643de72686aedf1c9d3ba44acdcc067994d96eab31ce4128b5c35121c1a3",
+    "predictions/mouth_0.25_rectangle_solid_target.pt": "54e10742e8eef6af3d8863c815f83a1db3034d34eafc8857c498fcb1313ea6a9",
+    "predictions/mouth_0.25_rectangle_solid_random.pt": "41c752332ab2dbfb7bc367df739c2ce48153843fc43fcdfd1732c67c0cb25e31",
+    "predictions/mouth_0.25_ellipse_solid_target.pt": "d1502e1112eec8dec8984e7b0e69f3ac50265383c045963d597e43fa47e6f3fb",
+    "predictions/mouth_0.25_ellipse_solid_random.pt": "92e7759414afed823d70bd069a33a303afccd3627d549c68d3406fae56bf87ee",
+    "predictions/mouth_0.25_rectangle_noise_target.pt": "ebf77715c6ee4fc716c20e411a2aa0b4a602812b29a63ca5e83e54c7aa231470",
+    "predictions/mouth_0.25_rectangle_noise_random.pt": "52db642719933976e566ff8ba69388f9dfcd4f5a7e1f0ca774bd80232a1422d8",
+    "predictions/mouth_0.25_ellipse_noise_target.pt": "227ab3d78707f4fb8bb24ee3168bbd8361b24b60b06e259803414e987e1ac4b4",
+    "predictions/mouth_0.25_ellipse_noise_random.pt": "b8f82ae95d8964d9ff768409a49383732e911c41aa627b91c02cf27a4826b82f",
+    "predictions/mouth_0.5_rectangle_solid_target.pt": "520b37a7ead7c18ae26e91c74a54955afbc6c015b869bf8778d1770fea241a08",
+    "predictions/mouth_0.5_rectangle_solid_random.pt": "2228d2efe971f701cfe7e132d3062ad58843c385ad332ccf94e99c4b9606a9d4",
+    "predictions/mouth_0.5_ellipse_solid_target.pt": "24db963d430d4d16aa186df825cbbb49005345374d6b2b6cbc6b96a775a265a6",
+    "predictions/mouth_0.5_ellipse_solid_random.pt": "be2d1bd826df9f62c679d8ccff5a981a4fcde52fa94ff629ae0faf16b34b90f7",
+    "predictions/mouth_0.5_rectangle_noise_target.pt": "1455bb27fbbb91e5ca2afca0539003c64a4304e65383c70131a6264a76d3c325",
+    "predictions/mouth_0.5_rectangle_noise_random.pt": "06c605a61ff07e564b1cbb6d2ac98de9386db03153b45e2787d67c4c74b3fd91",
+    "predictions/mouth_0.5_ellipse_noise_target.pt": "25a19a4dc103a20eaee029c0323ee86eec62309c7eaad0af3645144c008ccb12",
+    "predictions/mouth_0.5_ellipse_noise_random.pt": "5b114d3c8fdcd0f52ad01b1bde143c312dd2dec56de00cf3d19f8f122f073759",
+    "predictions/mouth_0.75_rectangle_solid_target.pt": "bb10c93b684d9265f18802513ccef82e1d4e8c13dd6a2adacb88ec0fa38228b5",
+    "predictions/mouth_0.75_rectangle_solid_random.pt": "c75b870c18e34788ddc22d4ebbd5e7ea9c4e2192c6f62d6772487184a540b741",
+    "predictions/mouth_0.75_ellipse_solid_target.pt": "15f6117d1ec3a5f0a30376e3524ed44fd11491230c642afc0737dbb49ad8a663",
+    "predictions/mouth_0.75_ellipse_solid_random.pt": "69a6af092868a9a8ca081a6e32a14a735f62bf2ff81f6da4e7ff87bc518fbead",
+    "predictions/mouth_0.75_rectangle_noise_target.pt": "04d59fcbc2fe19a4bd1dc17d95bc3332f2fae45f0de312f53634c9dfa68e0114",
+    "predictions/mouth_0.75_rectangle_noise_random.pt": "5d9dddd002f8a3d52817d4ab13cdc94a96e37198bf84d3d50360e54e5af3b414",
+    "predictions/mouth_0.75_ellipse_noise_target.pt": "cdd1b8d8567dde556955fab677810f9e53ae1a0dfadc7f76f5ed3d5810ad0104",
+    "predictions/mouth_0.75_ellipse_noise_random.pt": "2bcf29534862d1b10fd08687750b05f80d6c1d58cbc637e122d4fe454a8e59e4",
+    "predictions/partial_0.25_rectangle_solid_target.pt": "dbe42f2c1046ab09270895b6f1860acf3a0729810d33fb41876baa0ad0cee7c6",
+    "predictions/partial_0.25_rectangle_solid_random.pt": "62a14a683df2e320c52fa5a51123f90b1ef5d8b48a8e37bc0db7098b53911bd3",
+    "predictions/partial_0.25_ellipse_solid_target.pt": "c860c32a352a05087b613fe75f8894b06335645c77f96d0853e233a9ac761013",
+    "predictions/partial_0.25_ellipse_solid_random.pt": "81a2fcd0dd978fec2706432f78ced10c2ebd0f98015cbcc2fc2cbcb80233b53a",
+    "predictions/partial_0.25_rectangle_noise_target.pt": "4b04ac835b41eb4d3e881243474065dd7d4914860df3174c908e76abd98e2012",
+    "predictions/partial_0.25_rectangle_noise_random.pt": "6853cc063dde24add0a20703c443b402fc3e303c44992d64c76aa3b7f867583f",
+    "predictions/partial_0.25_ellipse_noise_target.pt": "0b4c81d7aa04216b483feb80e2b8c3f188f91e86a907fb07d1ef7ca49059be40",
+    "predictions/partial_0.25_ellipse_noise_random.pt": "cf6e81eb6d365e03a3b7fbfece3038382145ae0ced17f8544f96fade9c83d586",
+    "predictions/partial_0.5_rectangle_solid_target.pt": "e05c32828e454bde1356a4ac8a50e55369c4b8b76af49f8e155ae331cc348180",
+    "predictions/partial_0.5_rectangle_solid_random.pt": "fa140369af40719375b44bb595898683af623322156695477bd4908dddca9f96",
+    "predictions/partial_0.5_ellipse_solid_target.pt": "fa29c80da3553d68ba15b299b71405107cdb133a38270033b9945c8a40d4efe0",
+    "predictions/partial_0.5_ellipse_solid_random.pt": "3f6d1bff430b879e92135f765990a4cb2ac299adde0c48e53e3417c8ffe80ef4",
+    "predictions/partial_0.5_rectangle_noise_target.pt": "fe67419b09486fac329d05328b4b8208c2767f8c0189015a766b6bbe798a1211",
+    "predictions/partial_0.5_rectangle_noise_random.pt": "28a5fdc108ea0567df57e78d2350c725ed620ab10d954eac5f752400d886829e",
+    "predictions/partial_0.5_ellipse_noise_target.pt": "ac17403b51b1d7205c4b66b2f165a0e613653db6c4ab9b101d7c0dccd12728dc",
+    "predictions/partial_0.5_ellipse_noise_random.pt": "a97c0390b1290ce5cd039f5138c58f29d4ad4b66495afb6d8ecb3c983357a63b",
+    "predictions/partial_0.75_rectangle_solid_target.pt": "5e2236da62bd659109ab15fc22ca09894fcf09bb057246b1b2fe8964b021b594",
+    "predictions/partial_0.75_rectangle_solid_random.pt": "614dda5955c5dd81c1d9f9b329f3b8cf97d4e36d28590a6e17228627fc3e3231",
+    "predictions/partial_0.75_ellipse_solid_target.pt": "da95831531c3f6a8b8e7b1744c457e90ad38d8f3289ffd1eb5ec41c735d81cc1",
+    "predictions/partial_0.75_ellipse_solid_random.pt": "75caa0b7b1dcf8f8c2d521274862eb6ba04218c33cc7268527d8f401bea6b514",
+    "predictions/partial_0.75_rectangle_noise_target.pt": "277fd2a239b124abec27688ebc302c29556c40bbff6a48eee30125ea0f5ac5e4",
+    "predictions/partial_0.75_rectangle_noise_random.pt": "7b16f28866c5cb53df9c74b93ee958809ad0256571c447c563fefb67e2af3968",
+    "predictions/partial_0.75_ellipse_noise_target.pt": "e97f833ec71a3fe7a1bc5038197d1fae04cd9e18febe5946f06c815e47961d07",
+    "predictions/partial_0.75_ellipse_noise_random.pt": "c68770c54f1116e2e863441a352e64f0f388516de7145ebd6f67184831cb06a6"
+  }
+}
