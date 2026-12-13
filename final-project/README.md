@@ -8,7 +8,7 @@
 
 ## Abstract
 
-This study tests how well three models classify facial expressions when parts of a face are covered. It uses synthetic eye-region and lower-face occlusions on FER2013 images as proxies for sunglasses and face masks. Across three architectures and three seeds, mean accuracy fell from 49.17% on unmodified images to 41.22% with eye-region occlusion and 29.77% with lower-face occlusion. Adding known region visibility to a confidence calibrator lowered negative log-likelihood on held-out occlusion patterns in all nine runs. These results describe controlled image overlays. Validation with people wearing actual masks or sunglasses remains open.
+This study evaluates the contribution of facial regions to the classification of seven expressions on FER2013. Across three architectures and three seeds, mean accuracy declined from 49.17% on 3,557 unmodified images to 41.22% upon covering the eyes and 29.77% upon covering the lower face. For the latter, recall declined by 32.65 percentage points for happiness, while that of anger increased by 7.42 points. Supplementing the logits with the proportion of each region left visible lowered negative log-likelihood on previously unseen occlusion patterns in all nine runs. A subsequent experiment combined portions of images belonging to different classes. Of the 20,790 classifications obtained on 2,310 composites, 5,076 corresponded to the label of the lower portion, 4,012 to that of the upper portion and 11,702 to neither.
 
 ## Table of Contents
 
@@ -34,6 +34,8 @@ A mask can hide movements around the nose and mouth, while sunglasses can hide c
 - Measure recognition accuracy and macro F1 on unmodified faces, covered facial regions, and matched random-location controls.
 - Measure the incremental value of mask-derived visibility over logit-only adaptive temperature scaling.
 - Explore associations between FER+ annotator disagreement and predictive uncertainty.
+- Determine how the change in recall under occlusion varies across the seven expressions.
+- Examine how often the classification of a composite corresponds to the label of either source image.
 
 ## Related Work
 
@@ -72,7 +74,7 @@ The custom CNN, Mini-Xception adaptation, and MobileNetV3-Small each produce sev
 
 ### Training Workflow
 
-The notebook [RegionAwareFER.ipynb](RegionAwareFER.ipynb) contains the necessary code blocks to read and split the model and then apply occlusion settings from [config.json](config.json).
+The notebook [RegionAwareFER.ipynb](RegionAwareFER.ipynb) reads the partitions and occlusion settings from [config.json](config.json). To reproduce the two additional experiments using the saved classifiers, set the mode to `full`, start a fresh kernel and run Phases 1 through 6 followed directly by Phase 15. See the [instructions for reusing the checkpoints](RUNNING.md#reproduce-the-two-additional-experiments-without-retraining).
 
 ## Experiments & Results
 
@@ -129,6 +131,48 @@ Adding region visibility to the logit-only calibrator lowered negative log-likel
 
 ![Full-study clean reliability, confidence, and risk for the prespecified run](outputs/full/figures/fa7583fc2d09c820b92e32bc/clean_reliability_confidence_risk.png)
 
+### Recall per Expression Under Partial Occlusion
+
+The decrease in accuracy upon covering the lower portion of the face raises the question of whether the decrease was consistent across the seven expressions. To account for the disparity in the number of images belonging to each class, recall was obtained separately for each expression. The following table presents the mean recall on the unmodified images and the decrease in recall, in percentage points, upon covering each region. A negative value indicates an increase in recall.
+
+| Expression | Test images | Unmodified recall | Eyes | Nose | Mouth | Lower face |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Anger | 484 | 32.64% | 7.46 | −2.82 | −4.73 | −7.42 |
+| Disgust | 55 | 3.43% | 2.91 | 1.45 | 1.95 | 2.41 |
+| Fear | 521 | 18.28% | 3.43 | 3.09 | 1.42 | 8.86 |
+| Happiness | 876 | 78.41% | 5.59 | 4.25 | 10.08 | 32.65 |
+| Sadness | 589 | 44.31% | 16.81 | 9.60 | 22.95 | 31.64 |
+| Surprise | 407 | 56.27% | 20.52 | 5.58 | 13.43 | 23.70 |
+| Neutral | 625 | 50.74% | −0.66 | 0.61 | 13.71 | 17.54 |
+
+Of the 876 images labeled happiness, a smaller proportion was correctly classified upon covering the lower face. The decrease amounted to 32.65 percentage points. In comparison with a random placement of the same overlay, the decrease amounted to 18.20 points. For sadness, the corresponding decreases were 31.64 and 6.92 points. Thus, while the decreases relative to the unmodified images were comparable, the difference attributable to the placement of the overlay was considerably larger for happiness.
+
+For anger, recall increased by 7.42 points upon covering the lower face. However, the mean number of images classified as anger rose from 397 to 893.25 per evaluation, while that of correctly classified images belonging to this class rose from 158 to 193.90. Furthermore, only 55 images were labeled disgust, for which the mean recall prior to occlusion was already 3.43%. As such, the extent to which recall could further decline was limited. See the [per-run comparisons](outputs/full/expression_occlusion.csv) and [confusion matrices](outputs/full/confusion.csv).
+
+![Differences in recall relative to unmodified images and random placements](outputs/full/figures/expression_occlusion.png)
+
+### Classification of Composites With Conflicting Expressions
+
+Given the decrease in recall for happiness, would an image still be classified as happiness if its lower portion were supplied with the upper portion of an image labeled anger?
+
+For this purpose, 55 test images were sampled without replacement from each class, corresponding to the number of images labeled disgust. The same 385 images were used across the nine runs. Each pair was presented in both arrangements. Of the 48 rows of pixels, the first 22 were taken from one image and the last 22 from the other. The intervening four rows were linearly blended. This yielded 2,310 composites across 42 ordered pairs of distinct labels. An additional 385 composites were obtained by pairing different images belonging to the same class.
+
+| Upper source | Lower source | Predictions | Upper label | Lower label | Neither label | Mean confidence |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Anger | Happiness | 495 | 73 | 341 | 81 | 59.40% |
+| Happiness | Anger | 495 | 144 | 85 | 266 | 42.91% |
+| Fear | Surprise | 495 | 126 | 105 | 264 | 42.64% |
+| Surprise | Fear | 495 | 140 | 95 | 260 | 45.46% |
+| All distinct pairs | | 20,790 | 4,012 | 5,076 | 11,702 | 45.13% |
+
+Of the 495 classifications obtained when the lower portion was taken from an image labeled happiness and the upper portion from one labeled anger, 341 corresponded to happiness. Upon interchanging the two portions, the number of classifications corresponding to happiness declined to 144, while that of anger increased from 73 to 85. For fear and surprise, the label of the upper portion was predicted more frequently in either arrangement.
+
+Across all nine runs, the proportion of classifications corresponding to the lower portion was 24.42%, while that of the upper portion was 19.30%. However, 56.29% corresponded to neither. On the same 385 unmodified images, the proportion of classifications corresponding to the assigned label was 39.37%. Upon combining images of the same class, this declined to 37.72%. Mean confidence, taken as the highest softmax probability per image and averaged over predictions, was 47.57% for these controls and 45.13% for the conflicting composites.
+
+The annotations pertain to the original images. As such, agreement with either source label cannot be taken as the accuracy of the classifier on the composite. Differences in pose, alignment and illumination may persist even when both images belong to the same class. The counts include repeated classifications of the same composites across runs. See the [source row IDs](outputs/full/composite_sources.csv) and [prediction counts per pair and run](outputs/full/composites.csv).
+
+![Difference between the percentages of lower and upper source matches for each ordered pair](outputs/full/figures/conflicting_expressions.png)
+
 ### Demo
 
 Open the notebook and run it in smoke mode to reproduce the workflow. See [all condition metrics](outputs/smoke/metrics.csv), [training history](outputs/smoke/runs/31109b167e97a97a57391da3/history.json), and the [implementation audit](IMPLEMENTATION_AUDIT.md).
@@ -143,7 +187,7 @@ Expression labels describe how annotators interpret visible appearance. Their vo
 
 ## Conclusion
 
-Facial expression recognition remained possible under synthetic occlusion, with the lowest mean accuracy under lower-face coverage. Known region visibility improved the probabilities assigned to the reference labels on held-out overlay patterns. Testing actual accessories with estimated visibility would show how well these findings transfer.
+The extent to which covering the lower face affected classification varied across expressions. In particular, happiness and sadness exhibited comparable decreases in recall relative to the unmodified images. Upon accounting for the area covered, the difference in recall between targeted and random placements was greater for happiness. Likewise, for images combining anger and happiness, the frequency with which happiness was predicted depended on which portion was supplied. The predominance of classifications corresponding to neither source limits the extent to which this observation may be generalized to other pairs. Whether the improvement in calibration obtained with known visibility persists with estimated visibility on photographs of individuals wearing actual masks or sunglasses remains open.
 
 ## Installation
 
@@ -156,7 +200,7 @@ Facial expression recognition remained possible under synthetic occlusion, with 
    ```
 
 3. Open `RegionAwareFER.ipynb` and run all cells. The default smoke mode uses CPU.
-4. For pilot or full mode, select the intended `mode` in `config.json`. The local `data/fer2013.csv` and `data/fer2013new.csv` are already in place. The image CSV was obtained from a public Kaggle dataset and checked against FER+ for row count, partition alignment, and label agreement. [Public Kaggle dataset](https://www.kaggle.com/datasets/deadskull7/fer2013) · [Original competition](https://www.kaggle.com/c/challenges-in-representation-learning-facial-expression-recognition-challenge/data)
+4. The datasets are excluded from the repository. For the pilot or full study, create `data/` under `final-project/`. Extract `fer2013.csv` from [FER2013 on Kaggle](https://www.kaggle.com/datasets/deadskull7/fer2013) and place it alongside [Microsoft's fer2013new.csv](https://github.com/microsoft/FERPlus/blob/master/fer2013new.csv) in that directory. Preserve the original row order in both files. Select `pilot` or `full` in `config.json` and restart the kernel.
 
 See [run and recovery instructions](RUNNING.md) for platform setup and checkpoint recovery.
 
