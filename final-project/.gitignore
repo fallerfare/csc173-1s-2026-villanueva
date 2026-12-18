@@ -1,5 +1,6 @@
 # Download FER2013 and FER+ locally.
 /data/
+/demo/data/face_landmarker.task
 /outputs/*/extracted/
 /outputs/*/.writer.lock
 .ipynb_checkpoints/
