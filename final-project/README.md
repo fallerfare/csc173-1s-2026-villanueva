@@ -6,9 +6,14 @@
 
 **Student** Villanueva · **Semester** First Semester, AY 2026–2027
 
+- Demo: [https://youtu.be/eGh6YrHWm68](https://youtu.be/eGh6YrHWm68)
+- Presentation: [https://youtu.be/PgZ_r3fjlcc](https://youtu.be/PgZ_r3fjlcc)
+
 ## Abstract
 
-This study evaluates the contribution of facial regions to the classification of seven expressions on FER2013. Across three architectures and three seeds, mean accuracy declined from 49.17% on 3,557 unmodified images to 41.22% upon covering the eyes and 29.77% upon covering the lower face. For the latter, recall declined by 32.65 percentage points for happiness, while that of anger increased by 7.42 points. Supplementing the logits with the proportion of each region left visible lowered negative log-likelihood on previously unseen occlusion patterns in all nine runs. A subsequent experiment combined portions of images belonging to different classes. Of the 20,790 classifications obtained on 2,310 composites, 5,076 corresponded to the label of the lower portion, 4,012 to that of the upper portion and 11,702 to neither.
+This study examined the extent to which different facial regions contributed to the classification of seven expressions on FER2013. Across three architectures and three seeds, mean accuracy declined from 49.17% on 3,557 unmodified images to 41.22% upon covering the eyes and 29.77% upon covering the lower face. The change in recall under lower-face occlusion varied across expressions. Recall declined by 32.65 percentage points for happiness and increased by 7.42 points for anger.
+
+Supplementing the logits with the proportion of each facial region left visible reduced negative log-likelihood on previously unseen occlusion patterns in all nine runs. A subsequent experiment examined how the classifiers responded to images whose upper and lower portions came from different expression classes. Of the 20,790 classifications obtained across 2,310 such composites, 5,076 corresponded to the label of the lower portion, 4,012 to that of the upper portion, and 11,702 to neither.
 
 ## Table of Contents
 
@@ -20,6 +25,7 @@ This study evaluates the contribution of facial regions to the classification of
 - [Discussion](#discussion)
 - [Ethical Considerations](#ethical-considerations)
 - [Conclusion](#conclusion)
+- [Future work](#future-work)
 - [Installation](#installation)
 - [References](#references)
 
@@ -27,7 +33,9 @@ This study evaluates the contribution of facial regions to the classification of
 
 ### Problem Statement
 
-A mask can hide movements around the nose and mouth, while sunglasses can hide cues around the eyes. How much does covering each region affect seven-class facial expression recognition, and does knowing which regions remain visible improve the model's confidence estimates? The study measures agreement with dataset expression labels. Facial movements alone provide limited evidence about what a person feels (Barrett et al., 2019).
+Face masks can obscure movements around the nose and mouth, whilst sunglasses can obscure those around the eyes. To what extent does the occlusion of each region affect the classification of the seven expressions? Can knowledge of the regions left visible improve the classifier’s confidence estimates?
+
+The study measured agreement with the expression labels provided in the dataset. Facial movements alone provide limited evidence of an individual’s emotional state (Barrett et al., 2019).
 
 ### Objectives
 
@@ -39,11 +47,11 @@ A mask can hide movements around the nose and mouth, while sunglasses can hide c
 
 ## Related Work
 
-Digitally added face masks reduced both accuracy and confidence when human observers classified facial expressions (Carbon, 2020). Masks and sunglasses both reduced accuracy on a human expression-matching task (Noyes et al., 2021). These findings motivate testing eye and lower-face occlusion separately in classifiers.
+The implications of facial occlusion for expression recognition have been examined in studies involving human observers. Carbon (2020), in particular, found that digitally adding face masks to images reduced both the accuracy and confidence with which observers classified expressions. Similarly, Noyes et al. (2021) observed a decrease in accuracy on an expression-matching task involving both masks and sunglasses. Such findings motivate the separate examination of eye and lower-face occlusion in automated classifiers.
 
-Self-supervised learning improved facial expression recognition on benchmarks with synthetic and realistic occlusions, including tests with the eyes or mouth covered (Wang et al., 2022). Automated recognition under actual mask coverage has also been evaluated on 562 photographs labeled positive, negative, or neutral (Yang et al., 2022).
+In the context of automated facial expression recognition, Wang et al. (2022) demonstrated improvements through self-supervised learning on benchmarks involving both synthetic and realistic occlusions, including conditions wherein the eyes or mouth were covered. The recognition of expressions under actual mask coverage has likewise been examined by Yang et al. (2022), whose evaluation involved 562 photographs labeled positive, negative, or neutral.
 
-A single fitted temperature improved the calibration of neural-network confidence in image and document classification experiments (Guo et al., 2017). Learning a separate temperature for each input from its logits also improved calibration on image classification benchmarks (Joy et al., 2023). The present study tests whether facial-region visibility adds information beyond the logits.
+Beyond the accuracy with which expressions are classified, another consideration is the reliability of the probabilities assigned to them. Guo et al. (2017) demonstrated that fitting a single temperature could improve the calibration of neural networks in image and document classification. Joy et al. (2023), in contrast, examined the use of a temperature specific to each input, learned from its logits, and demonstrated improvements in calibration on image classification benchmarks. Accordingly, the present study examined whether information concerning the visibility of facial regions can further improve calibration beyond that obtained from the logits alone.
 
 ## Research Gaps
 
@@ -62,7 +70,7 @@ A single fitted temperature improved the calibration of neural-network confidenc
 
 ### Architecture
 
-The custom CNN, Mini-Xception adaptation, and MobileNetV3-Small each produce seven logits. The backbone trains with cross-entropy and AdamW. After training, adaptive calibrators learn a positive temperature from logits, known region visibility, or both. Temperature scaling changes the predicted probabilities while preserving the highest-scoring class.
+The study considered three architectures. A custom CNN, an adaptation of Mini-Xception, and MobileNetV3-Small each produced seven logits, one for each expression class. Training used cross-entropy loss and the AdamW optimizer. Once the backbone weights were fixed, adaptive calibrators learned to estimate a positive temperature from the logits, the proportion of each region left visible, or both. Dividing all seven logits by the same positive temperature changed the probabilities assigned to the classes whilst preserving the highest-scoring class.
 
 | Parameter | Value |
 | --- | --- |
@@ -74,13 +82,13 @@ The custom CNN, Mini-Xception adaptation, and MobileNetV3-Small each produce sev
 
 ### Training Workflow
 
-The notebook [RegionAwareFER.ipynb](RegionAwareFER.ipynb) reads the partitions and occlusion settings from [config.json](config.json). To reproduce the two additional experiments using the saved classifiers, set the mode to `full`, start a fresh kernel and run Phases 1 through 6 followed directly by Phase 15. See the [instructions for reusing the checkpoints](RUNNING.md#reproduce-the-two-additional-experiments-without-retraining).
+The partitions and occlusion settings used by [RegionAwareFER.ipynb](RegionAwareFER.ipynb) are specified in [config.json](config.json). To reproduce the two additional experiments without retraining the classifiers, set the mode to `full` and start a fresh kernel. Run Phases 1 through 6, then skip directly to Phase 15. See the [instructions for reusing the checkpoints](RUNNING.md#reproduce-the-two-additional-experiments-without-retraining).
 
 ## Experiments & Results
 
 ### Synthetic Smoke Metrics
 
-These values describe the clean condition on 56 synthetic test examples. NLL is negative log-likelihood and ECE is expected calibration error.
+The following table presents the results obtained under the clean condition of the smoke run, which comprised 56 synthetic test examples. Alongside accuracy, calibration is reported in terms of negative log-likelihood (NLL) and expected calibration error (ECE).
 
 | Method | Accuracy | NLL | ECE |
 | --- | ---: | ---: | ---: |
@@ -95,19 +103,18 @@ These values describe the clean condition on 56 synthetic test examples. NLL is 
 
 ### FER2013 Pilot
 
-The CPU pilot trained the custom CNN and Mini-Xception for up to four epochs with seed 42. It evaluated six methods on 17 conditions using 1,024 held-out images per condition.
+For the pilot study, the custom CNN and Mini-Xception were trained on CPU for up to four epochs using seed 42. The evaluation encompassed six methods across 17 conditions, each of which comprised 1,024 held-out images.
 
 | Model | Clean softmax accuracy | Clean softmax macro F1 | Clean NLL, logit-only | Clean NLL, joint |
 | --- | ---: | ---: | ---: | ---: |
 | Custom CNN | 26.95% | 0.1655 | 1.7713 | 1.7718 |
 | Mini-Xception | 25.78% | 0.1668 | 1.7837 | 1.7838 |
 
-On unseen occlusions, the paired joint-minus-logit NLL difference was +0.00116 for the custom CNN and -0.00155 for Mini-Xception. The directions differed between models in this single-seed pilot. See the [pilot metrics](outputs/pilot/metrics.csv) and [paired comparisons](outputs/pilot/paired.csv) for the complete tables.
-
+In examining the contribution of visibility to calibration under unseen occlusions, the paired difference in NLL between joint and logit-only calibration amounted to +0.00116 for the custom CNN and −0.00155 for Mini-Xception. Thus, the direction of the change differed between the two architectures in this single-seed pilot. The complete results are provided in the [pilot metrics](outputs/pilot/metrics.csv) and [paired comparisons](outputs/pilot/paired.csv).
 
 ### Full FER2013 Study
 
-The table averages raw-softmax accuracy across all nine architecture–seed runs. Each occluded row also averages over three severity levels and four shape–texture combinations per run. The random controls use the same overlays at other sampled locations.
+Presented below is the mean accuracy obtained from the raw softmax outputs across the nine architecture–seed runs. For each occluded region, the reported accuracy is further averaged over three severity levels and four shape–texture combinations per run. To account for the amount of image content covered, the same overlays were applied at other sampled locations as random-location controls.
 
 | Target region | Targeted accuracy | Matched random-location accuracy |
 | --- | ---: | ---: |
@@ -117,9 +124,9 @@ The table averages raw-softmax accuracy across all nine architecture–seed runs
 | Mouth | 39.35% | 43.68% |
 | Lower face (mask proxy) | 29.77% | 34.34% |
 
-Lower-face and mouth overlays produced larger accuracy drops than their matched controls. Eye overlays performed close to their controls. The lower-face and eye targets cover different pixel areas, so the within-row comparisons give the clearest evidence about placement.
+Relative to their respective random-location controls, the overlays targeting the mouth and lower face yielded larger decreases in accuracy, whereas the accuracy obtained under eye occlusion was comparable to that of its control. An important consideration in interpreting these results is that the areas covered by the lower-face and eye overlays differ. As such, comparisons between targeted and random placements within each row provide a clearer basis upon which to examine the contribution of placement.
 
-The full study completed 9 runs on the RTX 5050, using three seeds for each backbone. Each run evaluated six methods across 97 conditions. Accuracy variability is reported across seeds in percentage points (pp). The NLL columns show the mean paired difference across seeds. Negative values favor joint calibration.
+The full study comprised nine runs conducted on the RTX 5050, with three seeds for each of the three backbones. For each run, six methods were evaluated under 97 conditions. To characterize the variability across seeds, the standard deviation of accuracy is expressed in percentage points (pp), whilst the NLL columns report the mean paired difference across seeds, with negative values indicating lower NLL under joint calibration.
 
 | Model | Clean accuracy (mean ± SD) | Clean macro F1 | Joint minus logit NLL, seen | Joint minus logit NLL, unseen |
 | --- | ---: | ---: | ---: | ---: |
@@ -127,13 +134,13 @@ The full study completed 9 runs on the RTX 5050, using three seeds for each back
 | Mini-Xception | 54.94% ± 1.34 pp | 0.4634 | -0.00595 | -0.02202 |
 | MobileNetV3-Small | 41.77% ± 2.02 pp | 0.3244 | -0.00291 | -0.01211 |
 
-Adding region visibility to the logit-only calibrator lowered negative log-likelihood on unseen occlusions in 9 of 9 full-study runs. See [full metrics](outputs/full/metrics.csv) and [per-run paired comparisons](outputs/full/paired.csv) for the complete results and uncertainty estimates.
+Across all nine runs, the joint calibrator yielded a lower negative log-likelihood than the logit-only calibrator on unseen occlusions. The complete results and their corresponding uncertainty estimates are provided in the [full metrics](outputs/full/metrics.csv) and [per-run paired comparisons](outputs/full/paired.csv).
 
 ![Full-study clean reliability, confidence, and risk for the prespecified run](outputs/full/figures/fa7583fc2d09c820b92e32bc/clean_reliability_confidence_risk.png)
 
 ### Recall per Expression Under Partial Occlusion
 
-The decrease in accuracy upon covering the lower portion of the face raises the question of whether the decrease was consistent across the seven expressions. To account for the disparity in the number of images belonging to each class, recall was obtained separately for each expression. The following table presents the mean recall on the unmodified images and the decrease in recall, in percentage points, upon covering each region. A negative value indicates an increase in recall.
+The decrease in overall accuracy upon covering the lower face raised a further question. How much did recall change for each of the seven expressions? Because the number of test images varied across classes, recall was calculated separately for each expression as the proportion of images with that label that the classifiers identified correctly. The table reports mean recall on unmodified images and the decrease in recall, in percentage points, upon covering each region. A negative value denotes an increase in recall.
 
 | Expression | Test images | Unmodified recall | Eyes | Nose | Mouth | Lower face |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -145,17 +152,21 @@ The decrease in accuracy upon covering the lower portion of the face raises the 
 | Surprise | 407 | 56.27% | 20.52 | 5.58 | 13.43 | 23.70 |
 | Neutral | 625 | 50.74% | −0.66 | 0.61 | 13.71 | 17.54 |
 
-Of the 876 images labeled happiness, a smaller proportion was correctly classified upon covering the lower face. The decrease amounted to 32.65 percentage points. In comparison with a random placement of the same overlay, the decrease amounted to 18.20 points. For sadness, the corresponding decreases were 31.64 and 6.92 points. Thus, while the decreases relative to the unmodified images were comparable, the difference attributable to the placement of the overlay was considerably larger for happiness.
+Among the 876 images labeled happiness, recall declined by 32.65 percentage points upon covering the lower face. Among the 589 images labeled sadness, the corresponding decrease was 31.64 points. These decreases were similar when measured against the unmodified images.
 
-For anger, recall increased by 7.42 points upon covering the lower face. However, the mean number of images classified as anger rose from 397 to 893.25 per evaluation, while that of correctly classified images belonging to this class rose from 158 to 193.90. Furthermore, only 55 images were labeled disgust, for which the mean recall prior to occlusion was already 3.43%. As such, the extent to which recall could further decline was limited. See the [per-run comparisons](outputs/full/expression_occlusion.csv) and [confusion matrices](outputs/full/confusion.csv).
+The difference between targeted and random placements was considerably larger for happiness. With the same overlay placed at random locations, mean recall for happiness was 63.96%. When the overlay covered the lower face, recall fell to 45.76%, a difference of 18.20 percentage points. For sadness, the corresponding values were 19.59% and 12.67%, a difference of 6.92 points.
+
+Recall for anger increased by 7.42 percentage points upon covering the lower face. The classifiers also assigned the anger label more frequently. The mean number of images classified as anger rose from 397 to 893.25 per evaluation, whilst the mean number correctly classified as anger rose from 158 to 193.90. Most of the additional predictions of anger were therefore incorrect.
+
+Only 55 test images were labeled disgust. Mean recall for this class was already 3.43% before occlusion, which limited how far it could decline. The [per-run comparisons](outputs/full/expression_occlusion.csv) and [confusion matrices](outputs/full/confusion.csv) provide further details.
 
 ![Differences in recall relative to unmodified images and random placements](outputs/full/figures/expression_occlusion.png)
 
 ### Classification of Composites With Conflicting Expressions
 
-Given the decrease in recall for happiness, would an image still be classified as happiness if its lower portion were supplied with the upper portion of an image labeled anger?
+The decrease in recall observed for happiness upon covering the lower face motivated a subsequent examination of how classifiers respond to conflicting facial information. Particularly, would an image still be classified as happiness if its lower portion were retained whilst its upper portion were replaced with that of an image labeled anger?
 
-For this purpose, 55 test images were sampled without replacement from each class, corresponding to the number of images labeled disgust. The same 385 images were used across the nine runs. Each pair was presented in both arrangements. Of the 48 rows of pixels, the first 22 were taken from one image and the last 22 from the other. The intervening four rows were linearly blended. This yielded 2,310 composites across 42 ordered pairs of distinct labels. An additional 385 composites were obtained by pairing different images belonging to the same class.
+For this purpose, 55 test images were sampled without replacement from each class, corresponding to the number of images belonging to the disgust class, with the same 385 images being used across all nine runs. In constructing the composites, the first 22 of the 48 pixel rows were drawn from one image and the last 22 from another, whilst the intervening four rows were linearly blended. Each pair was presented in both arrangements, yielding 2,310 composites across 42 ordered pairs of distinct labels. For comparison, an additional 385 composites were constructed from different images belonging to the same class.
 
 | Upper source | Lower source | Predictions | Upper label | Lower label | Neither label | Mean confidence |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -165,34 +176,56 @@ For this purpose, 55 test images were sampled without replacement from each clas
 | Surprise | Fear | 495 | 140 | 95 | 260 | 45.46% |
 | All distinct pairs | | 20,790 | 4,012 | 5,076 | 11,702 | 45.13% |
 
-Of the 495 classifications obtained when the lower portion was taken from an image labeled happiness and the upper portion from one labeled anger, 341 corresponded to happiness. Upon interchanging the two portions, the number of classifications corresponding to happiness declined to 144, while that of anger increased from 73 to 85. For fear and surprise, the label of the upper portion was predicted more frequently in either arrangement.
+When the lower portion was drawn from an image labeled happiness and the upper portion from one labeled anger, 341 of the 495 classifications corresponded to happiness. Upon interchanging the two portions, however, the number of classifications corresponding to happiness declined to 144, whilst that corresponding to anger increased from 73 to 85. This pattern differed from that observed for fear and surprise, wherein the label of the upper portion was predicted more frequently than the label of the lower portion in both arrangements.
 
-Across all nine runs, the proportion of classifications corresponding to the lower portion was 24.42%, while that of the upper portion was 19.30%. However, 56.29% corresponded to neither. On the same 385 unmodified images, the proportion of classifications corresponding to the assigned label was 39.37%. Upon combining images of the same class, this declined to 37.72%. Mean confidence, taken as the highest softmax probability per image and averaged over predictions, was 47.57% for these controls and 45.13% for the conflicting composites.
+Across all nine runs, 24.42% of the classifications corresponded to the label of the lower portion, compared with 19.30% for the upper portion. A majority of classifications (56.29%) corresponded to neither source label. In examining the effect of compositing itself, the proportion of classifications corresponding to the assigned label declined from 39.37% on the 385 unmodified images to 37.72% upon combining images belonging to the same class. Mean confidence, obtained by averaging the highest softmax probability per image over predictions, amounted to 47.57% for these controls and 45.13% for the conflicting composites.
 
-The annotations pertain to the original images. As such, agreement with either source label cannot be taken as the accuracy of the classifier on the composite. Differences in pose, alignment and illumination may persist even when both images belong to the same class. The counts include repeated classifications of the same composites across runs. See the [source row IDs](outputs/full/composite_sources.csv) and [prediction counts per pair and run](outputs/full/composites.csv).
+An important limitation in interpreting these results is that the annotations pertain to the original images rather than the composites constructed from them. As such, the frequency with which the classifier predicts either source label cannot be interpreted as its accuracy on the composites. Furthermore, even among images belonging to the same class, differences in pose, alignment, and illumination may persist. The reported counts also encompass repeated classifications of the same composites across runs. Details concerning the [source row IDs](outputs/full/composite_sources.csv) and [prediction counts per pair and run](outputs/full/composites.csv) are provided separately.
 
 ![Difference between the percentages of lower and upper source matches for each ordered pair](outputs/full/figures/conflicting_expressions.png)
 
-### Demo
+### Webcam demo
+
+Double-click [demo/run_demo.cmd](demo/run_demo.cmd) to start the default Webcam mode. To enable the facial mesh, region outlines and aligned cropping at startup, run the following command from `final-project`.
+
+```powershell
+.\demo\run_demo.cmd --mesh --regions --align
+```
+
+See the [demo guide](demo/README.md) for installation, camera selection, controls and troubleshooting.
+
+### Notebook demo
 
 Open the notebook and run it in smoke mode to reproduce the workflow. See [all condition metrics](outputs/smoke/metrics.csv), [training history](outputs/smoke/runs/31109b167e97a97a57391da3/history.json), and the [implementation audit](IMPLEMENTATION_AUDIT.md).
 
 ## Discussion
 
-The experiment calculates visibility from the exact pixels covered by each overlay. The fixed grid approximates anatomy on 48 × 48 images, so pose and alignment can change which features an overlay hides. The test images come from FER2013, with synthetic coverings applied after capture. Held-out shapes and textures test transfer within that setup. FER+ votes describe the original images, so they can support an exploratory analysis of label disagreement but cannot measure how observers would label the covered images.
+The study calculated region visibility from the exact pixels covered by each overlay. The fixed grid only approximated facial anatomy on 48 × 48 images, so differences in pose and alignment could affect which features the overlays obscured. The held-out shapes and textures tested how well calibration transferred to unfamiliar synthetic coverings on FER2013. Whether the improvement persists when visibility must be estimated from photographs of people wearing masks or sunglasses remains an open question.
+
+A similar limitation applies to the FER+ annotations. The votes provide a basis for examining disagreement about the original images. They cannot establish how observers would annotate the corresponding occluded images.
 
 ## Ethical Considerations
 
-Expression labels describe how annotators interpret visible appearance. Their votes may differ across observers and contexts. Results on FER2013 may vary across demographic groups or lighting conditions. Keep the study within controlled evaluation and avoid using its predictions to make decisions about individuals. Obtain the original images through their published source and follow its access terms.
+The expression labels used in the study reflect how annotators interpret an individual’s visible appearance, an interpretation that may differ across observers and contexts. Likewise, the results obtained on FER2013 may vary across demographic groups or lighting conditions. Given these considerations, the use of the classifiers should remain within the scope of controlled evaluation rather than serve as a basis for decisions concerning individuals. Furthermore, the original images should be obtained through their published source in accordance with its access terms.
 
 ## Conclusion
 
-The extent to which covering the lower face affected classification varied across expressions. In particular, happiness and sadness exhibited comparable decreases in recall relative to the unmodified images. Upon accounting for the area covered, the difference in recall between targeted and random placements was greater for happiness. Likewise, for images combining anger and happiness, the frequency with which happiness was predicted depended on which portion was supplied. The predominance of classifications corresponding to neither source limits the extent to which this observation may be generalized to other pairs. Whether the improvement in calibration obtained with known visibility persists with estimated visibility on photographs of individuals wearing actual masks or sunglasses remains open.
+The extent to which lower-face occlusion affected classification varied across the seven expressions. Happiness and sadness exhibited comparable decreases in recall relative to the unmodified images. After accounting for the area covered, the difference between targeted and random placements was greater for happiness (18.20 percentage points) than for sadness (6.92 points).
+
+For composites drawn from the anger and happiness classes, the classifiers predicted happiness more often when the lower portion came from the image labeled happiness. Across all expression pairs, however, 56.29% of classifications corresponded to neither source label. This limits how far the finding for anger and happiness can be generalized to other pairs.
+
+Joint calibration yielded lower negative log-likelihood than logit-only calibration on unseen occlusions in all nine runs. A further evaluation with actual masks and sunglasses could test whether estimated region visibility offers a similar benefit.
+
+## Future work
+
+Facial blendshapes describe movements such as brow lowering, jaw opening and movement of the mouth corners. A follow-up study could train and compare three classifiers using CNN features alone, blendshape coefficients alone and both together. The comparison should use the same subject-separated splits and occlusions. Extracting blendshapes from the original face before covering it could leak hidden information, so each method should use only the image being classified.
+
+Report landmark detection failures alongside accuracy, macro F1, NLL and ECE. Test real masks and sunglasses separately, including cases where the tracker failed. The present study used no blendshape features in training or classification.
 
 ## Installation
 
 1. Open a terminal in this `final-project` folder with Python 3.14.
-2. Install the matched Torch and TorchVision wheels for your system, then run:
+2. Install the matched Torch and TorchVision wheels for your system. Then run the following commands.
 
    ```powershell
    python -m pip install -r requirements.txt
@@ -221,3 +254,6 @@ Noyes, E., Davis, J. P., Petrov, N., Gray, K. L. H., & Ritchie, K. L. (2021). Th
 Wang, J., Ding, H., & Wang, S. (2022). Occluded facial expression recognition using self-supervised learning. In *Proceedings of the Asian Conference on Computer Vision* (pp. 1077–1092). Computer Vision Foundation. <https://openaccess.thecvf.com/content/ACCV2022/html/Wang_Occluded_Facial_Expression_Recognition_using_Self-supervised_Learning_ACCV_2022_paper.html>
 
 Yang, B., Wu, J., Ikeda, K., Hattori, G., Sugano, M., Iwasawa, Y., & Matsuo, Y. (2022). Face-mask-aware facial expression recognition based on face parsing and vision Transformer. *Pattern Recognition Letters, 164*, 173–182. <https://doi.org/10.1016/j.patrec.2022.11.004>
+
+GitHub Pages
+[View the project repository](https://github.com/fallerfare/csc173-1s-2026-villanueva.git)
